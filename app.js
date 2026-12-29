@@ -1,5 +1,5 @@
 // AY ALLFUN STUDIO prototype, second design. Hash routes: #home, #bhajan, #gaming, #top10,
-// #shorts, #search, #about, #watch-<slug>, #short-<slug>.
+// #shorts, #apps, #search, #about, #watch-<slug>, #short-<slug>.
 // Data: videos.js. Icons: icons.js. Every value from the data is escaped before use.
 {
   const $ = (s, el = document) => el.querySelector(s);
@@ -25,6 +25,58 @@
   };
   const CHAN = { studio: 'AY ALLFUN STUDIO', allfun: 'AY ALLFUN' };
 
+  // AY ALLFUN STUDIO™ Apps & Games
+  const APPS = [
+    {
+      name: 'AY Music Visualizer',
+      tag: 'Live',
+      cat: 'Web App',
+      desc: 'Offline WebCodecs music video exporter with 26 presets and manual lyrics sync.',
+      url: 'https://ay-music-visualizer.vercel.app',
+      cta: 'Open App',
+      color: '#d946ef',
+    },
+    {
+      name: 'AY Audio Studio',
+      tag: 'Coming soon',
+      cat: 'Audio Tool',
+      desc: 'Browser-based audio editing, effects and sound mixing studio.',
+      url: '',
+      cta: 'Coming soon',
+      color: '#06b6d4',
+    },
+    {
+      name: 'AY Stickman Castle War',
+      tag: 'Coming soon',
+      cat: 'Strategy Game',
+      desc: 'Train your army, defend your tower and defeat the enemy castle.',
+      url: '',
+      cta: 'Coming soon',
+      color: '#f59e0b',
+    },
+    {
+      name: 'AY Play Arena',
+      tag: 'Coming soon',
+      cat: 'Gaming Hub',
+      desc: 'Mini-games, arcade challenges and fun web experiments in one place.',
+      url: '',
+      cta: 'Coming soon',
+      color: '#10b981',
+    },
+  ];
+
+  const appCards = () => `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:20px">${APPS.map(a => `
+    <div style="border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:20px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;justify-content:space-between;gap:14px">
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
+          <span style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:${esc(a.color)}">${esc(a.cat)}</span>
+          <span style="font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.18);opacity:.9">${esc(a.tag)}</span>
+        </div>
+        <h3 class="t-s" style="margin:0 0 6px">${esc(a.name)}</h3>
+        <p class="sub" style="margin:0;font-size:14px;line-height:1.5">${esc(a.desc)}</p>
+      </div>
+      <div>${a.url ? `<a class="pill small" href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.cta)}</a>` : `<span class="pill glass small" style="opacity:.55;cursor:default">${esc(a.cta)}</span>`}</div>
+    </div>`).join('')}</div>`;
 
   const by = cat => VIDEOS.filter(v => v.cat === cat);
   const top = list => [...list].sort((a, b) => (b.views || 0) - (a.views || 0));
@@ -76,12 +128,16 @@
       <ol class="shelf chart" tabindex="0" aria-label="Popular videos">${popular().map((v, i) => `<li><span class="num">${i + 1}</span>${poster(v)}</li>`).join('')}</ol>
       <div class="in foot"><span></span>${arrows('popular videos')}</div></section>
 
+    <section class="sec apps"><div class="in"><h2 class="t-l">Apps & Games</h2><p class="sub">Tools, visualizers and games built by AY ALLFUN STUDIO™.</p>${appCards()}</div></section>
+
     <section class="doors" aria-label="Categories">${Object.entries(CATS).map(([k, c]) => `<a class="door" href="#${k}"><img src="img/t-${k}.webp" alt="" decoding="async"><div class="door-t"><h2 class="t-m">${c.name}</h2><p class="sub">${c.door}</p><span class="pill glass">Explore</span></div></a>`).join('')}</section>
 
     <section class="sec"><div class="in"><h2 class="t-l">More Shorts</h2><p class="sub">Shinies, raids and lucky catches from AY ALLFUN.</p></div>
       <div class="shelf" tabindex="0" role="region" aria-label="More Shorts">${top(by('gaming').filter(v => v.short && !popular().includes(v) && !newest().includes(v))).slice(0, 14).map(short).join('')}</div>
       <div class="in foot">${more('#shorts', 'Watch the Shorts feed')}${arrows('Shorts')}</div></section>`;
   };
+
+  const appsPage = () => `<section class="page"><div class="in"><h1 class="t-l">Apps & Games</h1><p class="sub" style="margin-top:10px;max-width:34em">Tools, music visualizers and web games from AY ALLFUN STUDIO™.</p>${appCards()}</div></section>`;
 
   const state = {}; // remembered filter, sort and page size for each category
   const library = c => {
@@ -154,11 +210,11 @@
 
   const items = [['home', 'Home'], ...Object.entries(CATS).map(([k, c]) => [k, c.name])];
   $('.tabs').innerHTML = items.map(([k, n]) => `<a href="#${k}">${icon(k)}${n}</a>`).join('');
-  $('.links').innerHTML = [...items, ['shorts', 'Shorts'], ['about', 'About']].map(([k, n]) => `<a href="#${k}">${n}</a>`).join('');
+  $('.links').innerHTML = [...items, ['shorts', 'Shorts'], ['apps', 'Apps'], ['about', 'About']].map(([k, n]) => `<a href="#${k}">${n}</a>`).join('');
   $('.nav .round').innerHTML = icon('search');
   $('#foot').innerHTML = `<div class="in"><div><h2 class="t-m">Work with us</h2><p class="sub">For business and collaborations.</p><a class="mail" href="mailto:ayallfunstudio@gmail.com">ayallfunstudio@gmail.com</a></div>
-    <div class="fl"><a href="#about">About</a><a href="#shorts">Shorts</a>${NETS.map(([c]) => `<a href="${SUB[c]}" target="_blank" rel="noopener">${CHAN[c]}</a>`).join('')}</div>
-    <p class="fine">Website prototype. Titles, dates and view counts are from YouTube, 23 December 2026.</p></div>`;
+    <div class="fl"><a href="#apps">Apps</a><a href="#about">About</a><a href="#shorts">Shorts</a>${NETS.map(([c]) => `<a href="${SUB[c]}" target="_blank" rel="noopener">${CHAN[c]}</a>`).join('')}</div>
+    <p class="fine">© 2026 AY ALLFUN STUDIO™. Titles, dates and view counts are from YouTube, 23 December 2026.</p></div>`;
 
   let timer;
   const say = t => { $('#say').textContent = t; clearTimeout(timer); timer = setTimeout(() => $('#say').textContent = '', 2200); };
@@ -175,6 +231,7 @@
     if (v) { feed = m[1] === 'short' && clip(v); html = feed ? shorts(v) : watch(v); tab = v.cat; title = v.t; }
     else if (CATS[h]) { html = category(h); title = CATS[h].title; }
     else if (h === 'shorts') { html = shorts(); title = 'Shorts'; }
+    else if (h === 'apps') { html = appsPage(); title = 'Apps & Games'; }
     else if (h === 'search') { html = search(); title = 'Search'; }
     else if (h === 'about') { html = about(); title = 'About'; }
     else { html = home(); tab = 'home'; }
