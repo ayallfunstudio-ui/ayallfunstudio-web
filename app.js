@@ -43,7 +43,7 @@
       desc: 'Browser-based audio editing, effects and sound mixing studio.',
       url: 'https://ay-allfun-studio.cloud.run',
       cta: 'Open App',
-      color: '#06b6d4
+      color: '#06b6d4',
     },
     {
       name: 'AY Stickman Castle War',
