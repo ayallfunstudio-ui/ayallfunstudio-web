@@ -44,6 +44,15 @@
       url: '',
       cta: 'Coming soon',
       color: '#06b6d4',
+    }
+    {
+      name: 'AY Audio Studio',
+      tag: 'Live',
+      cat: 'Audio Tool',
+      desc: 'Browser-based audio editing, effects and sound mixing studio.',
+      url: 'https://ay-allfun-studio.cloud.run',
+      cta: 'Open App',
+      color: '#06b6d4',
     },
     {
       name: 'AY Stickman Castle War',
