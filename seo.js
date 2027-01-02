@@ -1,6 +1,6 @@
 // Search engines can understand the studio and its official channel links.
 (() => {
-  const home = 'https://ay-allfun-studio.vercel.app/';
+  const home = 'https://www.ayallfunstudio.in/';
   const graph = [
     {
       '@type': 'Organization',

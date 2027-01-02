@@ -213,7 +213,7 @@
   $('.links').innerHTML = [...items, ['shorts', 'Shorts'], ['apps', 'Apps'], ['about', 'About']].map(([k, n]) => `<a href="#${k}">${n}</a>`).join('');
   $('.nav .round').innerHTML = icon('search');
   $('#foot').innerHTML = `<div class="in"><div><h2 class="t-m">Work with us</h2><p class="sub">For business and collaborations.</p><a class="mail" href="mailto:ayallfunstudio@gmail.com">ayallfunstudio@gmail.com</a></div>
-    <div class="fl"><a href="#apps">Apps</a><a href="#about">About</a><a href="#shorts">Shorts</a>${NETS.map(([c]) => `<a href="${SUB[c]}" target="_blank" rel="noopener">${CHAN[c]}</a>`).join('')}</div>
+    <div class="fl"><a href="#apps">Apps</a><a href="#about">About</a><a href="#shorts">Shorts</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms</a><a href="/refund-policy">Refund Policy</a><a href="/contact">Contact</a>${NETS.map(([c]) => `<a href="${SUB[c]}" target="_blank" rel="noopener">${CHAN[c]}</a>`).join('')}</div>
     <p class="fine">© 2026 AY ALLFUN STUDIO™. Titles, dates and view counts are from YouTube, 23 December 2026.</p></div>`;
 
   let timer;
