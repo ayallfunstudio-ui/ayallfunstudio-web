@@ -51,7 +51,7 @@
       cat: 'Strategy Game',
       desc: 'Train your army, defend your tower and defeat the enemy castle.',
       url: '',
-      cta: 'Coming soon',
+      cta: 'In Development',
       color: '#f59e0b',
     },
     {
@@ -65,18 +65,54 @@
     },
   ];
 
-  const appCards = () => `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:20px">${APPS.map(a => `
+  // Official featured AY ALLFUN STUDIO YouTube videos (lazy-loaded thumbnails -> embed iframe on play)
+  const OFFICIAL_VIDEOS = [
+    {
+      id: 'sKf_4yIJnK0',
+      badge: 'Full Video',
+      title: '❤️ प्रेम से राधे राधे बोलो 🙏 | दिल छू लेने वाला राधा-कृष्ण भजन 🌸 | श्याम मिलेंगे तुमको',
+      url: 'https://youtu.be/sKf_4yIJnK0',
+    },
+    {
+      id: 'HROmPvpUxD4',
+      badge: 'Short',
+      title: '❤️ प्रेम से राधे राधे बोलो 🙏 | राधा-कृष्ण भजन Short 🌸',
+      url: 'https://youtube.com/shorts/HROmPvpUxD4',
+    },
+    {
+      id: 'nM_E26o8aQg',
+      badge: 'Short',
+      title: 'राम मिले अयोध्या में 🙏 | Ram Bhajan | AY ALLFUN STUDIO',
+      url: 'https://youtube.com/shorts/nM_E26o8aQg',
+    },
+  ];
+
+  const appCards = () => `<div class="apps-scroll-pad" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:20px">${APPS.map(a => `
     <div style="border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:20px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;justify-content:space-between;gap:14px">
       <div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
           <span style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:${esc(a.color)}">${esc(a.cat)}</span>
-          <span style="font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.18);opacity:.9">${esc(a.tag)}</span>
+          <span style="font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#e4e4e7">${esc(a.tag)}</span>
         </div>
         <h3 class="t-s" style="margin:0 0 6px">${esc(a.name)}</h3>
-        <p class="sub" style="margin:0;font-size:14px;line-height:1.5">${esc(a.desc)}</p>
+        <p class="sub" style="margin:0;font-size:14px;line-height:1.55">${esc(a.desc)}</p>
       </div>
-      <div>${a.url ? `<a class="pill small" href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.cta)}</a>` : `<span class="pill glass small" style="opacity:.55;cursor:default">${esc(a.cta)}</span>`}</div>
+      <div>${a.url ? `<a class="pill small" href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.cta)}</a>` : `<button type="button" class="pill glass small is-disabled" disabled aria-disabled="true">${esc(a.cta)}</button>`}</div>
     </div>`).join('')}</div>`;
+
+  const ytShowcase = () => `<section class="sec yt-showcase" aria-label="Official YouTube Videos"><div class="in"><h2 class="t-l">Official YouTube Videos</h2><p class="sub">Featured bhajans, Shorts, and releases from @AYALLFUNSTUDIO.</p>
+    <div class="yt-grid">${OFFICIAL_VIDEOS.map(v => `
+      <article class="yt-card">
+        <button type="button" class="yt-media" data-yt-play="${esc(v.id)}" data-yt-title="${esc(v.title)}" data-yt-url="${esc(v.url)}" aria-label="Play ${esc(v.title)}">
+          <img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="${esc(v.title)}" loading="lazy" decoding="async">
+          <span class="yt-badge">${esc(v.badge)}</span>
+          <span class="yt-play" aria-hidden="true">${icon('play')}</span>
+        </button>
+        <div class="yt-body">
+          <h3 class="yt-title" lang="hi">${esc(v.title)}</h3>
+          <a class="yt-watch-btn" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">${icon('yt')}Watch on YouTube</a>
+        </div>
+      </article>`).join('')}</div></div></section>`;
 
   const by = cat => VIDEOS.filter(v => v.cat === cat);
   const top = list => [...list].sort((a, b) => (b.views || 0) - (a.views || 0));
@@ -130,6 +166,8 @@
 
     <section class="sec apps"><div class="in"><h2 class="t-l">Apps & Games</h2><p class="sub">Tools, visualizers and games built by AY ALLFUN STUDIO™.</p>${appCards()}</div></section>
 
+    ${ytShowcase()}
+
     <section class="doors" aria-label="Categories">${Object.entries(CATS).map(([k, c]) => `<a class="door" href="#${k}"><img src="img/t-${k}.webp" alt="" decoding="async"><div class="door-t"><h2 class="t-m">${c.name}</h2><p class="sub">${c.door}</p><span class="pill glass">Explore</span></div></a>`).join('')}</section>
 
     <section class="sec"><div class="in"><h2 class="t-l">More Shorts</h2><p class="sub">Shinies, raids and lucky catches from AY ALLFUN.</p></div>
@@ -137,7 +175,7 @@
       <div class="in foot">${more('#shorts', 'Watch the Shorts feed')}${arrows('Shorts')}</div></section>`;
   };
 
-  const appsPage = () => `<section class="page"><div class="in"><h1 class="t-l">Apps & Games</h1><p class="sub" style="margin-top:10px;max-width:34em">Tools, music visualizers and web games from AY ALLFUN STUDIO™.</p>${appCards()}</div></section>`;
+  const appsPage = () => `<section class="page"><div class="in"><h1 class="t-l">Apps & Games</h1><p class="sub" style="margin-top:10px;max-width:34em">Tools, music visualizers and web games from AY ALLFUN STUDIO™.</p>${appCards()}</div>${ytShowcase()}</section>`;
 
   const state = {}; // remembered filter, sort and page size for each category
   const library = c => {
@@ -282,6 +320,10 @@
     else if (d.shelf) { const s = b.closest('.foot').previousElementSibling; s.scrollBy({ left: d.shelf * s.clientWidth * .75, behavior }); }
     else if (d.step) { const f = $('.feed'); f.scrollBy({ top: d.step * f.clientHeight, behavior }); }
     else if (d.play) b.parentElement.innerHTML = embed(feedList[d.play], true);
+    else if (d.ytPlay) {
+      if (!canPlay && d.ytUrl) { window.open(d.ytUrl, '_blank', 'noopener,noreferrer'); return; }
+      b.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(d.ytPlay)}?rel=0&playsinline=1&autoplay=1" title="${esc(d.ytTitle || 'YouTube Video')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    }
     else if (d.copy) navigator.clipboard.writeText(d.copy).then(() => say('Link copied'), () => say('Could not copy the link'));
   });
   document.addEventListener('change', e => { if (e.target.id === 'sort') { Object.assign(state[now], { sort: e.target.value, n: 30 }); redraw('#sort'); } });
